@@ -52,7 +52,7 @@ Scan every category below. Classify each finding as **Critical**, **Recommended*
 | Documentation | No README or empty README | Missing install/usage sections | CONTRIBUTING.md, SECURITY.md, CLAUDE.md |
 | Gitignore | Sensitive files tracked/committed | Missing common patterns for ecosystem | IDE/OS files |
 | CI/CD | — | No CI pipeline; no tests at all (CI cannot function) | No dependabot, no hooks, no coverage |
-| Metadata | — | No repo URL in package metadata | Missing engine/version, keywords, description |
+| Metadata | — | No repo URL in package metadata; empty GitHub description or topics | Missing engine/version, keywords, description; empty GitHub homepage when a product page links to the repo |
 
 ## Scanning Process
 
@@ -104,6 +104,14 @@ Flag any mismatch between these three. Flag if any location is missing.
 - Check for Dependabot config (`.github/dependabot.yml`) or Renovate (`renovate.json`).
 
 ### 7. Metadata
+
+Check the GitHub About sidebar, private repos included:
+
+```bash
+gh repo view --json description,homepageUrl,repositoryTopics
+```
+
+Flag an empty description, no topics, or an empty homepage when a product page links to this repo. A homepage left empty for lack of such a page is correct, not a finding. To fix, follow the "New repo" section of `git-repo-prep`.
 
 Check ecosystem-specific metadata completeness:
 

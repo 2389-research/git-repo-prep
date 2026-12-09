@@ -208,6 +208,12 @@ Suggest only if tests already exist. Don't add test frameworks — that's beyond
 
 ## Phase 7: Repository Metadata
 
+### GitHub About sidebar
+
+Set the repo's description, topics and homepage by following the "New repo" section of `git-repo-prep`. Check current values with `gh repo view --json description,homepageUrl,repositoryTopics`.
+
+### Package manifest
+
 Ecosystem-specific metadata that helps with discoverability and distribution:
 
 | Ecosystem | Check for |
