@@ -52,7 +52,7 @@ Scan every category below. Classify each finding as **Critical**, **Recommended*
 | Documentation | No README or empty README | Missing install/usage sections | CONTRIBUTING.md, SECURITY.md, CLAUDE.md |
 | Gitignore | Sensitive files tracked/committed | Missing common patterns for ecosystem | IDE/OS files |
 | CI/CD | — | No CI pipeline; no tests at all (CI cannot function) | No dependabot, no hooks, no coverage |
-| Metadata | — | No repo URL in package metadata; GitHub description or topics empty or contradicted by the README; homepage missing or different when a product page links to the repo | Missing engine/version, keywords, description; a topic for something the README describes but no topic covers |
+| Metadata | — | No repo URL in package metadata; GitHub description or topics empty or contradicted by the README; homepage missing or different when a product page links to the repo | Missing engine/version, keywords, description; a central topic missing |
 
 ## Scanning Process
 
@@ -109,8 +109,15 @@ Flag any mismatch between these three. Flag if any location is missing.
 
 1. Read the live values: `gh repo view --json description,homepageUrl,repositoryTopics`
 2. Work out what they should be with the rules in the "New repo" section of `git-repo-prep`, the same ones `prepare` uses. Read the README and the product page; don't rely on memory of them.
-3. Compare. A live value that is still accurate stays; don't reword it for taste. Propose a change only when you can point to the evidence: a product page that now links this repo, a topic the README no longer supports, or something the README describes that the description or topics miss.
-4. Present it as one proposal: each field's current → proposed value with its evidence, and the single `gh repo edit` command (`--description`, `--homepage`, `--add-topic`, `--remove-topic`) that applies it. Ask before running it.
+3. Compare, and list each difference as a candidate change with its evidence.
+4. Judge every candidate before proposing it. Keep it only if it is materially different:
+   - **Description:** it is wrong, or misses what the project mainly is or does. Not a rewording.
+   - **Topic removal:** the README and product page no longer support it at all.
+   - **Topic addition:** it names something central that no existing topic covers. Not a synonym or near-synonym of one (`command-line` beside `cli`), a sub-feature, or a section heading.
+   - **Homepage:** a product page links this repo and the homepage isn't it.
+
+   Drop the rest without listing them. A well-kept repo usually comes out with no proposal.
+5. Present what survives as one proposal: each field's current → proposed value with its evidence, and the single `gh repo edit` command (`--description`, `--homepage`, `--add-topic`, `--remove-topic`) that applies it. Ask before running it.
 
 If nothing differs, say so in one line. A homepage left empty for lack of a product page is correct, not a finding.
 
