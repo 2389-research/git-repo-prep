@@ -34,7 +34,7 @@ Routes to specific sub-skills based on context:
 - **Personal info ≠ secrets** — Emails, usernames, and real names are privacy issues separate from credential exposure
 - **License consistency** — Check all three locations: LICENSE file, package metadata, README section
 - **Openness focus** — Stay on topic; no code quality, architecture, or performance review
-- **About fields from evidence** — Description and topics come from README text, product-page text and the repo's language. Homepage is a product page that links to the repo, or empty; never derived from the repo name. 2389's source of truth is `2389-research/github-organizer` `docs/audit-policy.md` (private)
+- **About fields from evidence** — Description and topics come from README text, product-page text and the repo's language. Homepage is a product page that links to the repo, found via the README or the owner's GitHub-profile website, or empty; never derived from the repo name
 - **Phase-by-phase** — Never dump everything at once; work interactively one phase at a time
 
 ### Ecosystem Awareness
