@@ -1,17 +1,17 @@
 ---
 name: git-repo-prep
-description: Routes between prepare (full lifecycle) and review (standalone audit) for open-source release workflows. Use when making a repo public, open-sourcing a project, auditing for secrets or missing documentation, preparing for public release, or reviewing a repo for openness.
+description: Use when creating a new GitHub repo (private or public), setting a repo's description, topics or homepage, making a repo public, open-sourcing a project, auditing for secrets or missing documentation, or reviewing a repo for openness.
 ---
 
 # Git Repo Prep
 
 ## Overview
 
-Prepares codebases for public release and reviews them for openness.
+Sets up repositories when they are created, prepares them for public release, and reviews them for openness.
 
-**Two sub-skills:**
-- **prepare** — Full lifecycle: audit, clean, document, harden, ship
-- **review** — Standalone audit, re-runnable anytime, conversational
+## New repo (any visibility)
+
+When you create a GitHub repo, fill its About sidebar in the same pass: run `gh repo edit` with `--description`, `--add-topic` (one per topic) and `--homepage`. Take the description and topics from README text, product-page text and the repo's language. Set the homepage only to a product or project page that links to this repo. Look for one in the README's links and on the website listed on the owner's GitHub profile (`gh api users/OWNER --jq .blog`, which works for orgs too), using that site's sitemap or a site search. Otherwise leave it empty, and never build a URL from the repo name. If the README doesn't say what the project is and how to use it, say so.
 
 ## Routing
 
